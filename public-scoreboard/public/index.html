@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4A4C5">
+  <title>Live Skor — Projhis Grand Olympic 2026</title>
+  <meta name="description" content="Papan perolehan skor langsung (live scoreboard) Projhis Grand Olympic 2026.">
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/pgo-favicon.png">
+  <link rel="apple-touch-icon" href="/img/pgo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Layered Candy Land Background -->
+  <div class="candy-bg" aria-hidden="true">
+    <div class="candy-scene"></div>
+    <div class="candy-sky-veil"></div>
+    <svg class="candy-cloud-rim" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,78 C65,24 140,28 210,66 C285,18 370,22 440,66 C520,16 615,24 685,68 C760,18 855,22 930,66 C1005,18 1105,22 1180,66 C1260,20 1355,26 1440,64 L1440,120 L0,120 Z" fill="#FFF6F0" />
+    </svg>
+  </div>
+
+  <div class="page-shell">
+    <!-- Top Live Header -->
+    <header class="hero-bar">
+      <button type="button" class="brand-cluster" id="btnHome" aria-label="Kembali ke beranda pilih kelas">
+        <img src="/img/pgo-logo-2026.png" alt="Logo Projhis Grand Olympic 2026" class="brand-logo" width="60" height="68">
+        <div class="brand-text">
+          <div class="brand-eyebrow">Live Scoreboard</div>
+          <h1 class="brand-title" id="eventTitle">Projhis Grand Olympic 2026</h1>
+        </div>
+      </button>
+
+      <div class="live-controls">
+        <div class="live-pill" id="liveBadge" aria-live="polite">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="liveLabel">LIVE</span>
+        </div>
+        <button type="button" class="refresh-btn" id="btnRefresh" title="Muat ulang skor sekarang">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Last Updated Strip -->
+    <div class="meta-strip">
+      <span id="updatedText">Memuat data skor...</span>
+      <span class="meta-sep" aria-hidden="true">•</span>
+      <span id="pollHint">Auto-refresh aktif</span>
+    </div>
+
+    <!-- Error / Offline Notice -->
+    <div class="notice-banner" id="noticeBanner" role="status" style="display:none;"></div>
+
+    <!-- Breadcrumb Navigation -->
+    <nav class="crumbs" id="crumbs" aria-label="Navigasi jenjang dan cabang" style="display:none;"></nav>
+
+    <!-- Main Dynamic View -->
+    <main id="appRoot" class="app-root" aria-live="polite">
+      <div class="state-card">
+        <div class="candy-spinner" aria-hidden="true"></div>
+        <p class="state-title">Menyiapkan Papan Skor...</p>
+        <p class="state-sub">Sebentar ya, sedang mengambil perolehan nilai terbaru.</p>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <p>Projhis Grand Olympic 2026 · Perolehan skor diperbarui langsung oleh panitia</p>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
